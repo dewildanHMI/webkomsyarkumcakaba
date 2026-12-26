@@ -5,7 +5,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const bidangPills = document.querySelectorAll(".bidang-pill");
   const bidangSections = document.querySelectorAll(".bidang-section");
 
-  // Toggle menu mobile (hamburger)
   if (menuToggle && navMenu) {
     menuToggle.addEventListener("click", () => {
       const isOpen = navMenu.classList.toggle("active");
@@ -13,7 +12,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Toggle dropdown Profil saat diklik / disentuh
   dropdowns.forEach((dropdown) => {
     const trigger = dropdown.querySelector(".dropdown-toggle");
     if (!trigger) return;
@@ -35,7 +33,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Tutup dropdown saat klik area luar
   document.addEventListener("click", (e) => {
     if (!e.target.closest(".dropdown")) {
       dropdowns.forEach((d) => {
@@ -46,7 +43,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Tutup menu mobile setelah link diklik
   document.querySelectorAll(".nav-menu a").forEach((link) => {
     link.addEventListener("click", () => {
       if (navMenu) navMenu.classList.remove("active");
@@ -54,7 +50,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Tandai pill bidang aktif saat diklik di halaman struktur
   bidangPills.forEach((pill) => {
     pill.addEventListener("click", () => {
       bidangPills.forEach((p) => p.classList.remove("active"));
@@ -62,7 +57,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Otomatis pindah pill aktif mengikuti posisi scroll di halaman struktur
   if (bidangSections.length > 0 && bidangPills.length > 0 && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries) => {
